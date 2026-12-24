@@ -1,0 +1,50 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+@inject IJSRuntime JS 
+@rendermode InteractiveServer 
+<button @onclick="GetHtmlContent"> Get Html </button>
+
+<SfRichTextEditor @bind-value="editorValue">
+    <RichTextEditorToolbarSettings Items="@toolbarItems" />
+    <a href="https://help.syncfusion.com/rich-text-editor-sdk/blazor/rich-text-editor/getting-started-webapp"> Rich Text Editor </a>
+
+    <h2>Introduction to Rich Text Editor</h2>
+
+    <p>
+        The Syncfusion Rich Text Editor provides a Microsoft Word-like editing experience.
+        It enables users to create, edit, and format content with ease.
+    </p>
+
+    <p>
+        You can apply text formatting, create lists, insert hyperlinks, images, and tables,
+        and customize the editing experience based on your application requirements.
+    </p>
+
+    <h3>Features</h3>
+
+    <ul>
+        <li>Text Formatting</li>
+        <li>Hyperlink Support</li>
+        <li>Image Insertion</li>
+        <li>Table Support</li>
+    </ul> 
+</SfRichTextEditor> 
+
+@code {
+    private string editorValue = string.Empty;
+    private async Task GetHtmlContent()
+    {
+        await JS.InvokeVoidAsync("console.log", editorValue);
+    }
+    private List<ToolbarItemModel> toolbarItems = new()
+    {
+        new ToolbarItemModel { Command = ToolbarCommand.Bold },
+        new ToolbarItemModel { Command = ToolbarCommand.Italic },
+        new ToolbarItemModel { Command = ToolbarCommand.Undo },
+        new ToolbarItemModel { Command = ToolbarCommand.Redo },
+        new ToolbarItemModel { Command = ToolbarCommand.CreateTable },
+        new ToolbarItemModel { Command = ToolbarCommand.Image },
+        new ToolbarItemModel { Command = ToolbarCommand.CreateLink }
+    };
+}
